@@ -36,6 +36,7 @@ class Column:
 class TableHeader:
     line: Line
     columns: dict[str, Column]
+    line_ids: tuple[str, ...] = ()  # every printed line the header spans (a stacked header spans several)
 
 
 def detect_header(line: Line, lex: Lexicon) -> TableHeader | None:
@@ -63,6 +64,15 @@ def detect_header(line: Line, lex: Lexicon) -> TableHeader | None:
             cols[name] = Column(name, x0, x1)
     # header words no label matched (OCR can garble 'CODE' into 'cone') still mark a column
     labelled = {id(w) for start, end, _ in taken for w, off in zip(run.words, run.starts) if start <= off < end}
+    # a qualifier printed just before the description label ('Service Description') is part of it
+    if "description" in cols:
+        d = cols["description"]
+        for w in sorted((x for x in line.words if id(x) not in labelled and x.x1 <= d.x0), key=lambda x: -x.x0):
+            if d.x0 - w.x1 > 0.6 * w.height or any(c.x0 - 2 <= w.xc <= c.x1 + 2 for c in cols.values()):
+                break
+            d = Column("description", w.x0, d.x1)
+            labelled.add(id(w))
+        cols["description"] = d
     for k, w in enumerate(x for x in line.words if id(x) not in labelled and len(x.text) > 1):
         if not any(c.x0 - 2 <= w.xc <= c.x1 + 2 for c in cols.values()):
             cols[f"unlabelled_{k}"] = Column(f"unlabelled_{k}", w.x0, w.x1)
@@ -76,6 +86,37 @@ def detect_header(line: Line, lex: Lexicon) -> TableHeader | None:
         return None
     _type_unlabelled(cols)
     return TableHeader(line, cols)
+
+
+def _stacked_header(lines: list[Line], i: int, lex: Lexicon) -> tuple[TableHeader | None, int]:
+    """A header whose labels wrap onto two rows ('Prix / unitaire', 'Montant / EUR') and are
+    centred against one-row labels is grouped into separate lines, none of them a header
+    alone. Merge the anchor line with the neighbours printed in the same band: a neighbour
+    must overlap the anchor vertically and use only columns the anchor does not. Returns
+    (header, index of the last merged line), or (None, i)."""
+    anchor = lines[i]
+    pad = 0.5 * median_height(anchor.words)
+
+    def stacked(nb: Line) -> bool:
+        in_band = nb.top < anchor.bottom + pad and nb.bottom > anchor.top - pad
+        own_columns = all(w.x1 <= a.x0 or w.x0 >= a.x1 for w in nb.words for a in anchor.words)
+        return in_band and own_columns
+
+    first, last = i, i
+    while first > 0 and i - first < 2 and stacked(lines[first - 1]):
+        first -= 1
+    while last + 1 < len(lines) and last - i < 2 and stacked(lines[last + 1]):
+        last += 1
+    if first == last:
+        return None, i
+    parts = lines[first:last + 1]
+    merged = Line(id=anchor.id, page=anchor.page,
+                  words=sorted((w for ln in parts for w in ln.words), key=lambda w: w.x0))
+    th = detect_header(merged, lex)
+    if th is None:
+        return None, i
+    th.line_ids = tuple(ln.id for ln in parts)
+    return th, last
 
 
 def _type_unlabelled(cols: dict[str, "Column"]) -> None:
@@ -131,12 +172,30 @@ class TableParser:
         else:
             self.desc_limit = nxt - 2
         self.desc_start = desc.x0 if desc else (c["number"].x1 if "number" in c else 0)
+        code = c.get("code")
+        self.code_first = code is not None and desc is not None and code.x1 <= desc.x0  # 'Code | Description | ...'
+
+    def _leading_code(self, words: list[Word]) -> Word | None:
+        """In a table whose code column comes before the description, the row's first word
+        when it sits in the code column, reads as a code, and the next word starts the
+        description column. 'Pre-Tax Subtotal' (no gap before the description) is not one."""
+        if not self.code_first or len(words) < 2:
+            return None
+        code, desc = self.cols["code"], self.cols["description"]
+        tol = 0.03 * self.page.width
+        lead, nxt = words[0], words[1]
+        if (lead.x0 <= code.x1 + tol and lead.x1 <= desc.x0 + 1 and abs(nxt.x0 - desc.x0) <= tol
+                and CODE_RE.match(lead.text) and not looks_numeric(lead.text)):
+            return lead
+        return None
 
     def starts_in_row_area(self, line: Line) -> bool:
         tol = 0.03 * self.page.width
         first = line.words[0]
         num = self.cols.get("number")
         if num and first.x0 <= num.x1 + tol and first.x1 >= num.x0 - tol:
+            return True
+        if self._leading_code(line.words) is not None:
             return True
         return abs(first.x0 - self.desc_start) <= tol  # descriptions are left-aligned
 
@@ -175,12 +234,15 @@ class TableParser:
             if words[1].x0 - words[0].x1 > 2.5 * char_w:
                 row.printed_number = Cited(words[0].text, [words[0].id])
                 words = words[1:]
+        lead_code = self._leading_code(words)
+        if lead_code is not None:
+            words = words[1:]
         desc_words = [w for w in words if w.x0 < self.desc_limit]
         rest = [w for w in words if w.x0 >= self.desc_limit]
 
         code_col = c.get("code")
-        code_words: list[Word] = []
-        if code_col:
+        code_words: list[Word] = [lead_code] if lead_code is not None else []
+        if code_col and not self.code_first:
             right_edge = self._next_center_after("code")
             code_words = [
                 w for w in rest
@@ -264,9 +326,11 @@ def extract_tables(pages: list[PageLayout], lex: Lexicon, locale: Locale) -> tup
     for page in pages:
         header, start = None, -1
         for i, line in enumerate(page.lines):
-            th = detect_header(line, lex)
-            if th and _yields_rows(th, page, page.lines[i + 1:], lex, locale):
-                header, start = th, i
+            th, last = detect_header(line, lex), i
+            if th is None:
+                th, last = _stacked_header(page.lines, i, lex)
+            if th and _yields_rows(th, page, page.lines[last + 1:], lex, locale):
+                header, start = th, last
                 break
         if header is None and carried is not None:
             header = carried  # a table that continues onto a page without a repeated header
@@ -275,7 +339,7 @@ def extract_tables(pages: list[PageLayout], lex: Lexicon, locale: Locale) -> tup
         found = True
         carried = header
         if start >= 0:
-            consumed.add(header.line.id)
+            consumed.update(header.line_ids or (header.line.id,))
         parser = TableParser(header, page, lex, locale)
         lh = median_height(page.words)
         prev_row: CandidateLine | None = None

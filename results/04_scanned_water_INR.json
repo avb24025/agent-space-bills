@@ -96,7 +96,6 @@
   "is_arithmetic_valid": false,
   "needs_review": true,
   "review_reasons": [
-    "unreadable:header.due_date",
     "missing:declared_total",
     "ocr_engines_disagree:header.adjustment_1=540,79",
     "unreadable:header.adjustment_2",
@@ -107,9 +106,6 @@
     "page1:no_text_layer",
     "page1:ocr_cross_check_agree76_disagree47",
     "page1:deskewed_+2.25deg",
-    "page1:ocr_disputes_settled_by_model_0_of_47",
-    "from_model:header.due_date",
-    "unreadable_in_one_extractor:header.adjustment_2",
     "unreadable:subtotal",
     "reconciliation_incomplete:line_total,adjustment_1,adjustment_2,declared_total",
     "low_confidence:header.base_unit=0.723",
@@ -152,7 +148,6 @@
     "header.base_unit": "0.723",
     "header.billing_period_start": "0.336",
     "header.billing_period_end": "0.336",
-    "header.due_date": "0.000",
     "header.adjustment_1": "0.000",
     "header.adjustment_2": "0.000",
     "line_items[1].quantity": "0.937",
@@ -198,7 +193,7 @@
         0.1658
       ],
       "text_span": "HMNW-2026-117452",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.document_date": {
       "page": 1,
@@ -209,7 +204,7 @@
         0.1636
       ],
       "text_span": "24-NOV-26",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.issuer_name": {
       "page": 1,
@@ -220,7 +215,7 @@
         0.0807
       ],
       "text_span": "HILLCREST MUNICIPAL WATER BOARD",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.issuer_id": {
       "page": 1,
@@ -231,7 +226,7 @@
         0.112
       ],
       "text_span": "HMNB-0441",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.recipient_name": {
       "page": 1,
@@ -242,7 +237,7 @@
         0.1778
       ],
       "text_span": "SMT. LALITHA IYENGAR",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.recipient_id": {
       "page": 1,
@@ -253,7 +248,7 @@
         0.1778
       ],
       "text_span": "CN-5530217",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.base_unit": {
       "page": 1,
@@ -264,7 +259,7 @@
         0.414
       ],
       "text_span": "RS.",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.billing_period_start": {
       "page": 1,
@@ -275,7 +270,7 @@
         0.1913
       ],
       "text_span": "24-SEP-26",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.billing_period_end": {
       "page": 1,
@@ -286,18 +281,7 @@
         0.1913
       ],
       "text_span": "23-NOV-26",
-      "extractor": "heuristic+llm:groq"
-    },
-    "header.due_date": {
-      "page": 1,
-      "bbox": [
-        0.1447,
-        0.4456,
-        0.223,
-        0.4584
-      ],
-      "text_span": "O8-DEC-26",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.adjustment_1": {
       "page": 1,
@@ -308,7 +292,7 @@
         0.358
       ],
       "text_span": "540,79",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.adjustment_2": {
       "page": 1,
@@ -319,7 +303,7 @@
         0.3724
       ],
       "text_span": "(500.001",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[1].quantity": {
       "page": 1,
@@ -330,7 +314,7 @@
         0.2507
       ],
       "text_span": "38",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[1].uom_as_printed": {
       "page": 1,
@@ -341,7 +325,7 @@
         0.2507
       ],
       "text_span": "Ku",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[1].line_total": {
       "page": 1,
@@ -352,7 +336,7 @@
         0.2471
       ],
       "text_span": "484.50",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[1].line_description": {
       "page": 1,
@@ -363,7 +347,7 @@
         0.2476
       ],
       "text_span": "WATER CHARGES DOMESTIC",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[1].classification_code": {
       "page": 1,
@@ -374,7 +358,7 @@
         0.2507
       ],
       "text_span": "WTR-D",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[1].unit_value": {
       "page": 1,
@@ -385,7 +369,7 @@
         0.2485
       ],
       "text_span": "12.7500",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[2].line_total": {
       "page": 1,
@@ -396,7 +380,7 @@
         0.261
       ],
       "text_span": "144.35",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[2].line_description": {
       "page": 1,
@@ -407,7 +391,7 @@
         0.2607
       ],
       "text_span": "SENÉRAGE CHANGÉ",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[3].quantity": {
       "page": 1,
@@ -418,7 +402,7 @@
         0.2745
       ],
       "text_span": "1",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[3].uom_as_printed": {
       "page": 1,
@@ -429,7 +413,7 @@
         0.2743
       ],
       "text_span": "EA",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[3].unit_of_measure": {
       "page": 1,
@@ -440,7 +424,7 @@
         0.2743
       ],
       "text_span": "EA",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[3].line_total": {
       "page": 1,
@@ -451,7 +435,7 @@
         0.2748
       ],
       "text_span": "22.50",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[3].line_description": {
       "page": 1,
@@ -462,7 +446,7 @@
         0.2751
       ],
       "text_span": "METER MAINTENANCE",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[3].unit_value": {
       "page": 1,
@@ -473,7 +457,7 @@
         0.2773
       ],
       "text_span": "22.5000",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[4].quantity": {
       "page": 1,
@@ -484,7 +468,7 @@
         0.2884
       ],
       "text_span": "38",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[4].uom_as_printed": {
       "page": 1,
@@ -495,7 +479,7 @@
         0.2884
       ],
       "text_span": "kL",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[4].unit_of_measure": {
       "page": 1,
@@ -506,7 +490,7 @@
         0.2884
       ],
       "text_span": "kL",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[4].line_total": {
       "page": 1,
@@ -517,7 +501,7 @@
         0.2887
       ],
       "text_span": "24.70",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[4].line_description": {
       "page": 1,
@@ -528,7 +512,7 @@
         0.289
       ],
       "text_span": "WATER CONSERVATION CESS",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[4].unit_value": {
       "page": 1,
@@ -539,7 +523,7 @@
         0.2884
       ],
       "text_span": "0.6500",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[5].line_total": {
       "page": 1,
@@ -550,7 +534,7 @@
         0.3026
       ],
       "text_span": "16.25",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[5].line_description": {
       "page": 1,
@@ -561,7 +545,7 @@
         0.3028
       ],
       "text_span": "S INTEREST ON ARREARS",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[5].classification_code": {
       "page": 1,
@@ -572,7 +556,7 @@
         0.3028
       ],
       "text_span": "IRT-A",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].quantity": {
       "page": 1,
@@ -583,7 +567,7 @@
         0.3164
       ],
       "text_span": "2",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].uom_as_printed": {
       "page": 1,
@@ -594,7 +578,7 @@
         0.3184
       ],
       "text_span": "Trip",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].unit_of_measure": {
       "page": 1,
@@ -605,7 +589,7 @@
         0.3184
       ],
       "text_span": "Trip",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].line_total": {
       "page": 1,
@@ -616,7 +600,7 @@
         0.3172
       ],
       "text_span": "375.00",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].line_description": {
       "page": 1,
@@ -627,7 +611,7 @@
         0.3167
       ],
       "text_span": "TANKER SUPPLY 2 TRIPS",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].classification_code": {
       "page": 1,
@@ -638,7 +622,7 @@
         0.3192
       ],
       "text_span": "TNK-1",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].unit_value": {
       "page": 1,
@@ -649,7 +633,7 @@
         0.3164
       ],
       "text_span": "187.5000",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[7].line_total": {
       "page": 1,
@@ -660,7 +644,7 @@
         0.3311
       ],
       "text_span": "(50.00)",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[7].line_description": {
       "page": 1,
@@ -671,7 +655,7 @@
         0.3339
       ],
       "text_span": "SENIOR CITIZEN REBATE Sch",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     }
   },
   "reconciliation": {
@@ -741,63 +725,8 @@
   },
   "adjustment_3_in_amount_due": null,
   "extractors_used": [
-    "heuristic",
-    "llm:groq"
+    "heuristic"
   ],
-  "model_check": {
-    "provider": "groq",
-    "ms": 4193,
-    "agreed": [
-      "header.adjustment_1",
-      "header.billing_period_end",
-      "header.billing_period_start",
-      "header.document_date",
-      "header.document_number",
-      "header.issuer_id",
-      "header.issuer_name",
-      "header.recipient_id",
-      "header.recipient_name",
-      "line_items[1].line_total",
-      "line_items[2].line_total",
-      "line_items[3].line_total",
-      "line_items[4].line_total",
-      "line_items[5].line_total",
-      "line_items[6].line_total",
-      "line_items[7].line_total"
-    ],
-    "disagreed": [],
-    "filled_by_model": [
-      "header.due_date"
-    ],
-    "differences": [],
-    "notes": [],
-    "attempts": [
-      {
-        "name": "groq-vision",
-        "ok": true,
-        "error": null,
-        "ms": 3554,
-        "model": "qwen/qwen3.8-27b",
-        "ocr_words": {
-          "asked": 47,
-          "settled": 0,
-          "no_match": 0,
-          "unread": 47
-        }
-      },
-      {
-        "name": "groq",
-        "ok": true,
-        "error": null,
-        "ms": 4193
-      }
-    ],
-    "ocr_words": {
-      "asked": 47,
-      "settled": 0,
-      "no_match": 0,
-      "unread": 47
-    }
-  },
+  "model_check": null,
   "notes": []
 }
